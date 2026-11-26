@@ -30,10 +30,10 @@ It is a true batch job — it boots, does the work, and exits. There is no idle 
 ## How it runs
 
 ```
-cron-job.org ──(repository_dispatch)──▶ GitHub Actions ──(pull & run image)──▶ Pipeline container ──▶ PostgreSQL
+cron-job.org ──(workflow_dispatch)──▶ GitHub Actions ──(pull & run image)──▶ Pipeline container ──▶ PostgreSQL
 ```
 
-1. An external scheduler (**cron-job.org**) issues a `repository_dispatch` event to this repository through the GitHub API on a fixed cadence.
+1. An external scheduler (**cron-job.org**) issues a `workflow_dispatch` event to this repository through the GitHub API on a fixed cadence.
 2. The dispatch triggers the GitHub Actions workflow.
 3. The workflow authenticates to the private container registry, pulls the current pipeline image, and runs it.
 4. Configuration and credentials are injected at runtime from GitHub Actions Secrets — nothing sensitive is committed to the repository.
